@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SortTech — Sistema Inteligente de Separação de Materiais
 
 MVP de gêmeo digital industrial para explorar a triagem automatizada de materiais na indústria metalmecânica. A aplicação reúne uma linha 3D interativa, simulação de sensores e atuadores, painel operacional e um módulo acadêmico para validar três blocos do Business Model Canvas.
@@ -72,3 +73,6 @@ Use **Apresentar · 2 min** para iniciar o roteiro em tela cheia. As etapas perc
 ## Desempenho e compatibilidade
 
 A cena limita a densidade de pixels a 2×, usa movimento baseado em delta de tempo e mantém a captura de tela isolada em um render target para evitar manter o buffer WebGL ativo. A aplicação é estática e compatível com publicação em hospedagem HTTPS, incluindo GitHub Pages.
+=======
+# simulador
+>>>>>>> 0ba346d9b72214265dac78fcf62eebc15f8d2e89

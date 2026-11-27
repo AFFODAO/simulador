@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151b" />
+    <meta name="description" content="SortTech — Sistema Inteligente de Separação de Materiais" />
+    <title>SortTech | Separação inteligente</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>Sort<span>Tech</span></strong><small>SISTEMA INTELIGENTE DE SEPARAÇÃO</small></div></div>
+        <div class="top-context"><span class="context-dot"></span> LINHA DE TRIAGEM <b>ST-01</b><i></i> PLANTA PILOTO · SENAI</div>
+        <div class="top-actions"><div class="clock"><small>OPERAÇÃO AO VIVO</small><strong id="clock">--:--:--</strong></div><button class="icon-button" id="fullscreen" title="Tela cheia" aria-label="Tela cheia">⛶</button><div class="avatar">ST</div></div>
+      </header>
+      <main class="workspace">
+        <aside class="sidebar">
+          <div class="section-title"><div><small>PAINEL DE CONTROLE</small><h1>Visão geral</h1></div><button class="more-button" aria-label="Mais opções">•••</button></div>
+          <div class="run-card"><div class="run-row"><span class="status-pill" id="status-pill"><i></i><span id="status-text">EM OPERAÇÃO</span></span><span class="shift-label">TURNO A · 08:00–16:00</span></div><div class="run-main"><div><small>ESTADO DA LINHA</small><strong id="run-state">Produzindo</strong></div><button id="toggle-run" class="pause-button" aria-label="Pausar linha">Ⅱ</button></div><div class="run-foot"><span><i class="green-dot"></i> PLC conectado</span><span>● Auto</span></div></div>
+          <div class="metric-grid"><article class="metric"><div class="metric-head"><span>Itens triados</span><b class="metric-icon blue">▤</b></div><strong id="count-total">1.284</strong><small><span class="up">↗ 12,8%</span> vs. turno anterior</small><div class="sparkline"><svg viewBox="0 0 150 28" preserveAspectRatio="none"><path d="M0 23 C12 20 13 22 22 16 S38 21 49 12 S62 18 74 11 S89 14 98 7 S111 16 121 9 S135 12 150 2"/></svg></div></article><article class="metric"><div class="metric-head"><span>Precisão</span><b class="metric-icon green">⌖</b></div><strong>98,6<span class="unit">%</span></strong><small><span class="up">↗ 0,4%</span> meta ≥ 97%</small><div class="progress-line"><i style="width:98.6%"></i></div></article></div>
+          <div class="section-heading"><span>PRODUÇÃO POR MATERIAL</span><button aria-label="Mais informações">ⓘ</button></div>
+          <div class="material-list"><div class="material-row"><div class="material-symbol metal">▰</div><div class="material-info"><div><strong>Metais ferrosos</strong><span id="ferrous-pct">46%</span></div><div class="bar"><i class="ferrous-bar" style="width:46%"></i></div><small><span id="ferrous-count">591</span> unidades</small></div></div><div class="material-row"><div class="material-symbol nonmetal">⬡</div><div class="material-info"><div><strong>Não ferrosos</strong><span id="nonferrous-pct">31%</span></div><div class="bar"><i class="nonferrous-bar" style="width:31%"></i></div><small><span id="nonferrous-count">398</span> unidades</small></div></div><div class="material-row"><div class="material-symbol mixed">◈</div><div class="material-info"><div><strong>Não metálicos</strong><span id="nonmetal-pct">23%</span></div><div class="bar"><i class="nonmetal-bar" style="width:23%"></i></div><small><span id="nonmetal-count">295</span> unidades</small></div></div></div>
+          <div class="section-heading sensors-title"><span>SENSORES DA LINHA</span><span class="online-label"><i></i> 4 ONLINE</span></div>
+          <div class="sensor-list"><div><span class="sensor-indicator optical"></span><span>Óptico · entrada</span><b>Ativo</b></div><div><span class="sensor-indicator inductive"></span><span>Indutivo · estação 1</span><b>Ativo</b></div><div><span class="sensor-indicator capacitive"></span><span>Capacitivo · estação 2</span><b>Ativo</b></div></div>
+          <div class="sidebar-bottom"><div class="safety-card"><span class="shield">⬡</span><div><strong>Sistema seguro</strong><small>Todos os intertravamentos ativos</small></div><span class="check">✓</span></div><div class="footnote">SortTech v1.0 <span>·</span> Desenvolvido para SENAI</div></div>
+        </aside>
+        <section class="scene-panel"><div class="scene-top"><div class="scene-title"><div class="live-tag"><i></i> SIMULAÇÃO 3D</div><h2>Linha de separação <span>ST-01</span></h2><p>Visualização em tempo real do processo industrial</p></div><div class="scene-actions"><button id="reset-camera" class="scene-button" title="Redefinir câmera"><span>⟳</span> Redefinir</button><button id="view-menu-toggle" class="scene-button"><span>▧</span> Vistas <b>⌄</b></button><div id="view-menu" class="view-menu hidden"><button data-view="perspective">Perspectiva</button><button data-view="front">Frontal</button><button data-view="side">Lateral</button><button data-view="top">Superior</button></div><button id="expand-scene" class="scene-button square" title="Expandir visualização">⛶</button></div></div>
+          <div class="canvas-wrap" id="canvas-wrap"><canvas id="scene"></canvas><div class="scene-overlay"><div class="overlay-chip"><span class="overlay-icon">◉</span><div><small>VELOCIDADE DA ESTEIRA</small><strong id="speed-value">0,8 <em>m/s</em></strong></div></div><div class="overlay-chip"><span class="overlay-icon temp">♨</span><div><small>MOTOR PRINCIPAL</small><strong>42 <em>°C</em><i class="mini-green"></i></strong></div></div><div class="machine-label conveyor-label"><i></i> ESTEIRA PRINCIPAL <small>CV-01</small></div><div class="machine-label sensor-label"><i></i> SENSORES DE CLASSIFICAÇÃO <small>PS-01 / IS-01 / CS-01</small></div><div class="machine-label bins-label"><i></i> ZONA DE DESCARGA <small>3 MATERIAIS</small></div><div class="scene-controls-hint"><span>↔</span> ARRASTE PARA ORBITAR <span>·</span> SCROLL PARA ZOOM</div></div><div id="loading" class="loading"><div class="loader"></div><span>Preparando ambiente industrial...</span></div></div>
+          <div class="machine-strip"><div><span class="machine-icon">▰</span><div><small>ESTEIRA CV-01</small><strong>0,8 m/s <i></i></strong></div></div><div><span class="machine-icon">◉</span><div><small>SERVOMOTOR</small><strong>1.450 rpm <i></i></strong></div></div><div><span class="machine-icon">⌖</span><div><small>SENSORES</small><strong>4 / 4 ativos <i></i></strong></div></div><div class="estop"><button id="emergency-stop"><span>■</span> PARADA DE EMERGÊNCIA</button></div></div>
+          <footer class="scene-footer"><span><i></i> CONEXÃO ESTÁVEL <b>·</b> ÚLTIMA ATUALIZAÇÃO: AGORA</span><span>ARRASTE PARA MOVER A CÂMERA</span></footer>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

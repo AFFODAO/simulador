@@ -1,0 +1,314 @@
+.sidebar {
+  overflow-y: auto;
+  max-height: calc(100vh - 72px);
+  scrollbar-width: thin;
+  scrollbar-color: #34424c transparent;
+}
+.model-note {
+  display: flex;
+  gap: 8px;
+  padding: 9px;
+  margin-top: 14px;
+  border: 1px solid #2a3b49;
+  border-radius: 7px;
+  background: #141e25;
+}
+.model-note > span {
+  flex: 0 0 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #76c3ff;
+  background: #213b4d;
+  font: 10px Georgia, serif;
+}
+.model-note strong,
+.model-note small,
+.fault-card strong,
+.fault-card small {
+  display: block;
+}
+.model-note strong {
+  color: #9acfff;
+  font: 7px 'DM Mono', monospace;
+  letter-spacing: .35px;
+}
+.model-note small {
+  margin-top: 5px;
+  color: #8999a4;
+  font-size: 8px;
+  line-height: 1.45;
+}
+.sim-heading {
+  margin: 18px 0 9px;
+}
+.sim-clock {
+  color: #aebbc4;
+  font-size: 9px;
+}
+.sim-controls {
+  padding: 10px;
+  border: 1px solid #29343d;
+  border-radius: 8px;
+  background: #151c22;
+}
+.control-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 34px;
+  gap: 6px;
+}
+.control-buttons button,
+.manual-row button {
+  height: 30px;
+  border-radius: 5px;
+  font-size: 9px;
+}
+.control-primary {
+  border: 1px solid #2876aa;
+  background: #17679b;
+  color: #eff8ff;
+}
+.control-neutral {
+  border: 1px solid #34414a;
+  background: #1c252c;
+  color: #b6c1c9;
+}
+.mode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 0 11px;
+  color: #c0cbd2;
+  font-size: 9px;
+}
+.segmented {
+  display: flex;
+  padding: 2px;
+  border: 1px solid #303b44;
+  border-radius: 5px;
+  background: #10161b;
+}
+.segmented button {
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: #85939d;
+  font-size: 8px;
+}
+.segmented button.selected {
+  background: #244662;
+  color: #c3e4ff;
+}
+.range-control {
+  display: block;
+  margin: 11px 0;
+}
+.range-control > span {
+  display: flex;
+  justify-content: space-between;
+  color: #aebbc4;
+  font-size: 8px;
+}
+.range-control b {
+  color: #78bfff;
+  font: 8px 'DM Mono', monospace;
+}
+.range-control input {
+  display: block;
+  width: 100%;
+  height: 3px;
+  margin: 9px 0 5px;
+  accent-color: #42aaff;
+}
+.manual-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-top: 12px;
+}
+.manual-row label {
+  grid-column: 1 / -1;
+  color: #9eacb5;
+  font-size: 8px;
+}
+.manual-row select,
+.scenario-control select {
+  width: 100%;
+  height: 29px;
+  padding: 0 7px;
+  border: 1px solid #34414a;
+  border-radius: 5px;
+  background: #10171d;
+  color: #d0dae0;
+  font: 8px Manrope, Arial, sans-serif;
+}
+.manual-row button {
+  padding: 0 9px;
+  border: 1px solid #31563f;
+  background: #1c392b;
+  color: #8ce1ad;
+}
+.scenario-control {
+  display: block;
+  margin-top: 12px;
+  color: #9eacb5;
+  font-size: 8px;
+}
+.scenario-control select {
+  display: block;
+  margin-top: 6px;
+}
+.fault-card {
+  margin-top: 10px;
+  padding: 9px;
+  border: 1px solid #684637;
+  border-radius: 6px;
+  background: #2a211b;
+}
+.fault-card > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.fault-icon {
+  display: grid;
+  flex: 0 0 16px;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #603a25;
+  color: #ffc277;
+  font-size: 10px;
+  font-weight: 800;
+}
+.fault-card strong {
+  color: #ffd09a;
+  font-size: 9px;
+}
+.fault-card small {
+  margin-top: 3px;
+  color: #c3a78c;
+  font-size: 8px;
+  line-height: 1.4;
+}
+.fault-card > button {
+  width: 100%;
+  height: 26px;
+  margin-top: 8px;
+  border: 1px solid #805337;
+  border-radius: 4px;
+  background: #49301f;
+  color: #ffcd93;
+  font-size: 8px;
+}
+.sensor-list b.fault { color: #ff8177; }
+.sensor-list b.active { color: #65e1a3; }
+.sensor-indicator.active {
+  background: #5ce4a3;
+  box-shadow: 0 0 9px #52db9a;
+}
+.sensor-indicator.fault {
+  background: #ff554b;
+  box-shadow: 0 0 10px #ff554b;
+}
+.scene-overlay .simulation-alert {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 280px;
+  padding: 7px 10px;
+  border: 1px solid #805338;
+  border-radius: 6px;
+  background: #30231bdc;
+  color: #ffd09a;
+  font-size: 9px;
+  backdrop-filter: blur(6px);
+}
+.simulation-alert b {
+  display: grid;
+  flex: 0 0 15px;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #74482b;
+  color: #fff;
+  font-size: 10px;
+}
+.simulation-alert.hidden { display: none; }
+.sensor-hud {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  display: flex;
+  gap: 5px;
+  padding: 5px;
+  transform: translateX(-50%);
+  border: 1px solid #36434c;
+  border-radius: 6px;
+  background: #10171dd9;
+  white-space: nowrap;
+  backdrop-filter: blur(7px);
+}
+.sensor-hud span {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: #1c262d;
+  color: #a5b3bc;
+  font: 7px 'DM Mono', monospace;
+}
+.sensor-hud i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #60717c;
+}
+.sensor-hud span.active i {
+  background: #53d998;
+  box-shadow: 0 0 7px #53d998;
+}
+.sensor-hud span.fault { color: #ff948b; }
+.sensor-hud span.fault i { background: #ff554b; }
+.machine-strip strong.paused { color: #f4ba72; }
+.machine-strip strong.fault { color: #ff8177; }
+.machine-strip strong.paused i { background: #e6b35d; }
+.machine-strip strong.fault i { background: #ff6158; }
+.bins-label small {
+  font-size: 6px;
+  white-space: nowrap;
+}
+.sidebar-bottom { padding-bottom: 4px; }
+@media (max-width: 900px) {
+  .sidebar { max-height: none; overflow: visible; }
+  .model-note,
+  .sim-controls { max-width: 600px; }
+}
+@media (max-width: 560px) {
+  .sensor-hud {
+    right: 8px;
+    left: 8px;
+    bottom: 37px;
+    justify-content: center;
+    gap: 2px;
+    transform: none;
+  }
+  .sensor-hud span { padding: 4px 3px; font-size: 6px; }
+  .scene-overlay .simulation-alert {
+    top: 49px;
+    right: 8px;
+    left: 8px;
+    max-width: none;
+    justify-content: center;
+  }
+  .fault-card { max-width: 600px; }
+  .bins-label small,
+  .sensor-label small { font-size: 5px; }
+}

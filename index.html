@@ -5,33 +5,235 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#10151b" />
     <meta name="description" content="SortTech — Sistema Inteligente de Separação de Materiais" />
-    <title>SortTech | Separação inteligente</title>
+    <title>SortTech | Gêmeo digital industrial</title>
   </head>
   <body>
     <div id="app">
       <header class="topbar">
-        <div class="brand"><div class="brand-mark"><span></span><span></span><span></span></div><div><strong>Sort<span>Tech</span></strong><small>SISTEMA INTELIGENTE DE SEPARAÇÃO</small></div></div>
-        <div class="top-context"><span class="context-dot"></span> LINHA DE TRIAGEM <b>ST-01</b><i></i> PLANTA PILOTO · SENAI</div>
-        <div class="top-actions"><div class="clock"><small>OPERAÇÃO AO VIVO</small><strong id="clock">--:--:--</strong></div><button class="icon-button" id="fullscreen" title="Tela cheia" aria-label="Tela cheia">⛶</button><div class="avatar">ST</div></div>
+        <a id="brand-home" class="brand" href="#" aria-label="SortTech — página inicial">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span class="brand-copy"><strong>Sort<span>Tech</span></strong><small>GÊMEO DIGITAL · ST-01</small></span>
+        </a>
+        <div class="top-context"><span class="context-dot"></span><span>PLANTA PILOTO</span><b>SENAI</b><i></i><span>LINHA DE TRIAGEM</span><b>ST-01</b></div>
+        <div class="top-actions">
+          <span class="top-status"><i id="top-status-light"></i><b id="top-status-text">EM OPERAÇÃO</b></span>
+          <button id="presentation-start" class="presentation-start">Apresentar · 2 min</button>
+          <div class="clock"><small>HORA LOCAL</small><strong id="clock">--:--:--</strong></div>
+          <button class="icon-button" id="fullscreen" title="Tela cheia" aria-label="Ativar tela cheia">⛶</button>
+        </div>
       </header>
-      <main class="workspace">
-        <aside class="sidebar">
-          <div class="section-title"><div><small>PAINEL DE CONTROLE</small><h1>Visão geral</h1></div><button class="more-button" aria-label="Mais opções">•••</button></div>
-          <div class="run-card"><div class="run-row"><span class="status-pill" id="status-pill"><i></i><span id="status-text">EM OPERAÇÃO</span></span><span class="shift-label">TURNO A · 08:00–16:00</span></div><div class="run-main"><div><small>ESTADO DA LINHA</small><strong id="run-state">Produzindo</strong></div><button id="toggle-run" class="pause-button" aria-label="Pausar linha">Ⅱ</button></div><div class="run-foot"><span><i class="green-dot"></i> PLC conectado</span><span>● Auto</span></div></div>
-          <div class="metric-grid"><article class="metric"><div class="metric-head"><span>Itens triados</span><b class="metric-icon blue">▤</b></div><strong id="count-total">1.284</strong><small><span class="up">↗ 12,8%</span> vs. turno anterior</small><div class="sparkline"><svg viewBox="0 0 150 28" preserveAspectRatio="none"><path d="M0 23 C12 20 13 22 22 16 S38 21 49 12 S62 18 74 11 S89 14 98 7 S111 16 121 9 S135 12 150 2"/></svg></div></article><article class="metric"><div class="metric-head"><span>Precisão</span><b class="metric-icon green">⌖</b></div><strong>98,6<span class="unit">%</span></strong><small><span class="up">↗ 0,4%</span> meta ≥ 97%</small><div class="progress-line"><i style="width:98.6%"></i></div></article></div>
-          <div class="section-heading"><span>PRODUÇÃO POR MATERIAL</span><button aria-label="Mais informações">ⓘ</button></div>
-          <div class="material-list"><div class="material-row"><div class="material-symbol metal">▰</div><div class="material-info"><div><strong>Metais ferrosos</strong><span id="ferrous-pct">46%</span></div><div class="bar"><i class="ferrous-bar" style="width:46%"></i></div><small><span id="ferrous-count">591</span> unidades</small></div></div><div class="material-row"><div class="material-symbol nonmetal">⬡</div><div class="material-info"><div><strong>Não ferrosos</strong><span id="nonferrous-pct">31%</span></div><div class="bar"><i class="nonferrous-bar" style="width:31%"></i></div><small><span id="nonferrous-count">398</span> unidades</small></div></div><div class="material-row"><div class="material-symbol mixed">◈</div><div class="material-info"><div><strong>Não metálicos</strong><span id="nonmetal-pct">23%</span></div><div class="bar"><i class="nonmetal-bar" style="width:23%"></i></div><small><span id="nonmetal-count">295</span> unidades</small></div></div></div>
-          <div class="section-heading sensors-title"><span>SENSORES DA LINHA</span><span class="online-label"><i></i> 4 ONLINE</span></div>
-          <div class="sensor-list"><div><span class="sensor-indicator optical"></span><span>Óptico · entrada</span><b>Ativo</b></div><div><span class="sensor-indicator inductive"></span><span>Indutivo · estação 1</span><b>Ativo</b></div><div><span class="sensor-indicator capacitive"></span><span>Capacitivo · estação 2</span><b>Ativo</b></div></div>
-          <div class="sidebar-bottom"><div class="safety-card"><span class="shield">⬡</span><div><strong>Sistema seguro</strong><small>Todos os intertravamentos ativos</small></div><span class="check">✓</span></div><div class="footnote">SortTech v1.0 <span>·</span> Desenvolvido para SENAI</div></div>
+
+      <main class="dashboard" id="dashboard">
+        <aside class="left-nav" aria-label="Navegação principal">
+          <div class="nav-heading"><span>ESPAÇO DE TRABALHO</span></div>
+          <nav class="nav-list">
+            <button class="nav-item active" data-section="overview"><span class="nav-icon">⌂</span><span>Visão geral</span></button>
+            <button class="nav-item" data-section="simulation"><span class="nav-icon">◉</span><span>Simulação 3D</span></button>
+            <button class="nav-item" data-section="operations"><span class="nav-icon">⚙</span><span>Controle operacional</span></button>
+            <button class="nav-item" data-section="sensors"><span class="nav-icon">⌁</span><span>Monitoramento de sensores</span></button>
+            <button class="nav-item" data-section="productivity"><span class="nav-icon">▥</span><span>Produtividade</span></button>
+            <button class="nav-item" data-section="comparison"><span class="nav-icon">⇄</span><span>Manual x automatizado</span></button>
+            <button class="nav-item" data-section="validation"><span class="nav-icon">✓</span><span>Validação do MVP</span></button>
+            <button class="nav-item" data-section="about"><span class="nav-icon">ⓘ</span><span>Sobre a SortTech</span></button>
+          </nav>
+          <div class="nav-footer"><span class="nav-footer-mark">ST</span><span>PROJETO DE INOVAÇÃO<br><b>SENAI · 2026</b></span></div>
         </aside>
-        <section class="scene-panel"><div class="scene-top"><div class="scene-title"><div class="live-tag"><i></i> SIMULAÇÃO 3D</div><h2>Linha de separação <span>ST-01</span></h2><p>Visualização em tempo real do processo industrial</p></div><div class="scene-actions"><button id="reset-camera" class="scene-button" title="Redefinir câmera"><span>⟳</span> Redefinir</button><button id="view-menu-toggle" class="scene-button"><span>▧</span> Vistas <b>⌄</b></button><div id="view-menu" class="view-menu hidden"><button data-view="perspective">Perspectiva</button><button data-view="front">Frontal</button><button data-view="side">Lateral</button><button data-view="top">Superior</button></div><button id="expand-scene" class="scene-button square" title="Expandir visualização">⛶</button></div></div>
-          <div class="canvas-wrap" id="canvas-wrap"><canvas id="scene"></canvas><div class="scene-overlay"><div class="overlay-chip"><span class="overlay-icon">◉</span><div><small>VELOCIDADE DA ESTEIRA</small><strong id="speed-value">0,8 <em>m/s</em></strong></div></div><div class="overlay-chip"><span class="overlay-icon temp">♨</span><div><small>MOTOR PRINCIPAL</small><strong>42 <em>°C</em><i class="mini-green"></i></strong></div></div><div class="machine-label conveyor-label"><i></i> ESTEIRA PRINCIPAL <small>CV-01</small></div><div class="machine-label sensor-label"><i></i> SENSORES DE CLASSIFICAÇÃO <small>PS-01 / IS-01 / CS-01</small></div><div class="machine-label bins-label"><i></i> ZONA DE DESCARGA <small>3 MATERIAIS</small></div><div class="scene-controls-hint"><span>↔</span> ARRASTE PARA ORBITAR <span>·</span> SCROLL PARA ZOOM</div></div><div id="loading" class="loading"><div class="loader"></div><span>Preparando ambiente industrial...</span></div></div>
-          <div class="machine-strip"><div><span class="machine-icon">▰</span><div><small>ESTEIRA CV-01</small><strong>0,8 m/s <i></i></strong></div></div><div><span class="machine-icon">◉</span><div><small>SERVOMOTOR</small><strong>1.450 rpm <i></i></strong></div></div><div><span class="machine-icon">⌖</span><div><small>SENSORES</small><strong>4 / 4 ativos <i></i></strong></div></div><div class="estop"><button id="emergency-stop"><span>■</span> PARADA DE EMERGÊNCIA</button></div></div>
-          <footer class="scene-footer"><span><i></i> CONEXÃO ESTÁVEL <b>·</b> ÚLTIMA ATUALIZAÇÃO: AGORA</span><span>ARRASTE PARA MOVER A CÂMERA</span></footer>
+
+        <section class="center-column">
+          <div class="content-heading">
+            <div><div class="eyebrow">MONITORAMENTO INDUSTRIAL <span>·</span> ST-01</div><h1 id="section-title">Visão geral</h1></div>
+            <div class="heading-meta"><span>SESSÃO <b id="session-clock">00:00</b></span><span class="divider"></span><span id="current-mode-label">MODO AUTOMÁTICO</span></div>
+          </div>
+
+          <section class="kpi-row" id="live-stats" aria-label="Indicadores da sessão">
+            <article class="kpi-card"><div class="kpi-label"><span>Peças processadas</span><i class="kpi-symbol blue">▤</i></div><strong id="count-total">0</strong><small id="throughput-label">Nesta sessão</small></article>
+            <article class="kpi-card"><div class="kpi-label"><span>Separadas corretamente</span><i class="kpi-symbol green">✓</i></div><strong id="count-correct">0</strong><small>Destino correspondente ao material</small></article>
+            <article class="kpi-card"><div class="kpi-label"><span>Classificadas incorretamente</span><i class="kpi-symbol amber">!</i></div><strong id="count-incorrect">0</strong><small>Desvios do modelo conceitual</small></article>
+            <article class="kpi-card"><div class="kpi-label"><span>Precisão da sessão</span><i class="kpi-symbol violet">⌖</i></div><strong id="accuracy-value">—</strong><small id="accuracy-label">Sem amostras</small><div class="kpi-progress"><i id="accuracy-bar"></i></div></article>
+            <article class="kpi-card kpi-compact"><div class="kpi-label"><span>Peças por minuto</span><i class="kpi-symbol blue">↗</i></div><strong id="count-ppm">0,0</strong><small>Ritmo médio desta sessão</small></article>
+          </section>
+
+          <section class="scene-panel" id="scene-panel">
+            <div class="scene-top">
+              <div class="scene-title"><div class="live-tag"><i></i> GÊMEO DIGITAL AO VIVO</div><h2>Linha de separação <span>ST-01</span></h2><p>Use o mouse para orbitar, aproximar e inspecionar os mecanismos.</p></div>
+              <div class="scene-actions">
+                <button id="reset-camera" class="scene-button" title="Redefinir câmera"><span>⟳</span> Redefinir</button>
+                <button id="view-menu-toggle" class="scene-button"><span>▧</span> Vistas <b>⌄</b></button>
+                <div id="view-menu" class="view-menu hidden"><button data-view="perspective">Perspectiva</button><button data-view="front">Frontal</button><button data-view="side">Lateral</button><button data-view="top">Superior</button></div>
+                <button id="expand-scene" class="scene-button square" title="Expandir visualização">⛶</button>
+              </div>
+            </div>
+            <div class="canvas-wrap" id="canvas-wrap">
+              <canvas id="scene" aria-label="Simulação tridimensional interativa da linha SortTech"></canvas>
+              <div class="scene-overlay">
+                <div class="overlay-chip"><span class="overlay-icon">◉</span><div><small>VELOCIDADE DA ESTEIRA</small><strong id="speed-value">0,8 <em>m/s</em></strong></div></div>
+                <div id="simulation-alert" class="simulation-alert hidden"><b>!</b><span id="simulation-alert-text">Alerta da simulação</span></div>
+                <div class="sensor-hud"><span id="hud-optical"><i></i> Óptico: pronto</span><span id="hud-inductive"><i></i> Indutivo: pronto</span><span id="hud-capacitive"><i></i> Capacitivo: pronto</span><span id="controller-hud"><i></i> Controlador: aguardando</span></div>
+                <div class="machine-label conveyor-label"><i></i> ESTEIRA PRINCIPAL <small>CV-01</small></div>
+                <div class="machine-label sensor-label"><i></i> ESTAÇÕES DE LEITURA <small>ÓPTICO · INDUTIVO · CAPACITIVO</small></div>
+                <div class="machine-label bins-label"><i></i> ZONA DE DESCARGA <small id="bin-capacity-overlay">FERROSO 0/6 · NÃO FERROSO 0/6 · NÃO METÁLICO 0/6</small></div>
+                <div class="scene-controls-hint"><span>↔</span> ARRASTE PARA ORBITAR <span>·</span> SCROLL PARA ZOOM</div>
+              </div>
+              <div id="loading" class="loading"><div class="loader"></div><span>Preparando ambiente industrial...</span></div>
+            </div>
+            <div class="machine-strip">
+              <div><span class="machine-icon">▰</span><div><small>ESTEIRA CV-01</small><strong id="belt-status-value">0,8 m/s <i></i></strong></div></div>
+              <div><span class="machine-icon">⌖</span><div><small>CICLOS DO DESVIADOR</small><strong id="servo-status-value">0 ciclos</strong></div></div>
+              <div><span class="machine-icon">⌁</span><div><small>SENSORES</small><strong id="sensor-count-inline">4 / 4 ativos <i></i></strong></div></div>
+              <div class="strip-state"><span id="status-pill" class="status-pill"><i></i><span id="status-text">EM OPERAÇÃO</span></span><span id="run-state">Produzindo</span></div>
+            </div>
+          </section>
+
+          <section class="insight-shell" id="insight-shell">
+            <section class="insight-pane active" data-insight-panel="overview">
+              <div class="pane-heading"><div><span>SESSÃO ATUAL</span><h2>Produção em tempo real</h2></div><span class="live-caption"><i></i> DADOS DA SIMULAÇÃO</span></div>
+              <div class="chart-grid overview-charts">
+                <article class="chart-panel"><div class="chart-title"><div><h3>Produção ao longo do tempo</h3><small>Peças realmente depositadas · sessão atual</small></div><span class="chart-unit">PEÇAS</span></div><div class="chart-wrap"><canvas data-chart-type="production" aria-label="Gráfico de produção ao longo do tempo"></canvas><output class="chart-tooltip"></output></div></article>
+                <article class="chart-panel"><div class="chart-title"><div><h3>Distribuição por material</h3><small>Contagem por destino de saída</small></div></div><div class="chart-wrap"><canvas data-chart-type="distribution" aria-label="Distribuição das peças separadas"></canvas><output class="chart-tooltip"></output></div></article>
+              </div>
+            </section>
+
+            <section class="insight-pane" data-insight-panel="simulation"><div class="pane-heading"><div><span>INSPEÇÃO DA LINHA</span><h2>Simulação 3D</h2></div><span class="live-caption">Câmera interativa</span></div><p class="pane-copy">A câmera permanece vinculada à linha. Arraste para orbitar, use a roda para zoom e escolha uma vista pelo seletor acima do modelo.</p></section>
+
+            <section class="insight-pane" data-insight-panel="operations">
+              <div class="pane-heading"><div><span>OPERAÇÃO</span><h2>Parâmetros ativos</h2></div><span class="live-caption" id="operation-state">LINHA ATIVA</span></div>
+              <div class="operation-summary"><div><small>Velocidade configurada</small><strong id="operation-speed">0,8 m/s</strong></div><div><small>Alimentação configurada</small><strong id="operation-feed">12 peças/min</strong></div><div><small>Modo de alimentação</small><strong id="operation-mode">Automático</strong></div><div><small>Peças aguardando entrada</small><strong id="operation-queue">0</strong></div></div>
+              <p class="pane-copy">Os comandos de partida, pausa, reinício, velocidade, frequência e modo ficam no painel operacional à direita. A parada de emergência interrompe a movimentação imediatamente.</p>
+            </section>
+
+            <section class="insight-pane" data-insight-panel="sensors">
+              <div class="pane-heading"><div><span>AQUISIÇÃO DE SINAIS</span><h2>Monitoramento de sensores</h2></div><span class="live-caption" id="sensor-reading-count">0 leituras nesta sessão</span></div>
+              <div class="sensor-detail-grid"><article class="sensor-detail"><span class="sensor-detail-dot optical" id="optical-indicator"></span><div><small>SENSOR ÓPTICO · ENTRADA E SAÍDA</small><strong id="optical-status">Pronto</strong><p>Presença, refletância e assinatura visual</p></div></article><article class="sensor-detail"><span class="sensor-detail-dot inductive" id="inductive-indicator"></span><div><small>SENSOR INDUTIVO</small><strong id="inductive-status">Pronto</strong><p>Resposta de presença metálica</p></div></article><article class="sensor-detail"><span class="sensor-detail-dot capacitive" id="capacitive-indicator"></span><div><small>SENSOR CAPACITIVO</small><strong id="capacitive-status">Pronto</strong><p>Resposta dielétrica complementar</p></div></article></div>
+              <div class="model-note"><span>i</span><div><strong>MODELO CONCEITUAL CALIBRADO</strong><small>A classificação combina respostas indutiva, capacitiva e óptica. Um sensor indutivo convencional isolado não separa com segurança metais ferrosos e não ferrosos.</small></div></div>
+              <article class="chart-panel event-chart-panel"><div class="chart-title"><div><h3>Eventos operacionais</h3><small>Ocorrências reais registradas na sessão</small></div></div><div class="chart-wrap"><canvas data-chart-type="events" aria-label="Eventos e falhas operacionais"></canvas><output class="chart-tooltip"></output></div></article>
+            </section>
+
+            <section class="insight-pane" data-insight-panel="productivity">
+              <div class="pane-heading"><div><span>PRODUÇÃO</span><h2>Produtividade da linha</h2></div><span class="live-caption">Métricas derivadas da sessão ativa</span></div>
+              <div class="chart-grid productivity-charts">
+                <article class="chart-panel"><div class="chart-title"><div><h3>Peças por minuto</h3><small>Produção acumulada e tempo simulado</small></div></div><div class="chart-wrap"><canvas data-chart-type="production" aria-label="Produção acumulada no tempo"></canvas><output class="chart-tooltip"></output></div></article>
+                <article class="chart-panel"><div class="chart-title"><div><h3>Distribuição de saídas</h3><small>Peças efetivamente depositadas</small></div></div><div class="chart-wrap"><canvas data-chart-type="distribution" aria-label="Distribuição por material"></canvas><output class="chart-tooltip"></output></div></article>
+                <article class="chart-panel"><div class="chart-title"><div><h3>Acertos e desvios</h3><small>Comparação entre material e destino</small></div></div><div class="chart-wrap"><canvas data-chart-type="accuracy" aria-label="Classificações corretas e incorretas"></canvas><output class="chart-tooltip"></output></div></article>
+              </div>
+            </section>
+
+            <section class="insight-pane" data-insight-panel="comparison">
+              <div class="pane-heading"><div><span>COMPARATIVO</span><h2>Manual x automatizado</h2></div><span class="live-caption">Somente peças concluídas nesta sessão</span></div>
+              <article class="chart-panel comparison-panel"><div class="chart-title"><div><h3>Ritmo por modo de alimentação</h3><small>Peças depositadas por minuto ativo em cada modo</small></div></div><div class="chart-wrap"><canvas data-chart-type="comparison" aria-label="Produtividade manual comparada à automatizada"></canvas><output class="chart-tooltip"></output></div></article>
+              <p class="pane-copy">Peças iniciadas em modo manual e automático são atribuídas ao modo de origem. O comparativo permanece sem resultado até existir produção em cada modo.</p>
+            </section>
+
+            <section class="insight-pane" data-insight-panel="validation">
+              <div class="pane-heading"><div><span>VALIDAÇÃO ACADÊMICA · SENAI</span><h2>Validação do MVP</h2></div><span class="live-caption" id="validation-summary">Sem respostas registradas</span></div>
+              <div class="validation-disclaimer"><b>RESULTADOS DE SIMULAÇÃO</b><span>Os dados descrevem esta simulação e as respostas dos participantes; não representam desempenho industrial verificado.</span></div>
+              <section class="validation-block experiment-block">
+                <div class="validation-block-heading"><div><span>01 · EXPERIMENTO COMPARATIVO</span><h3>Separação manual x automatizada</h3></div><span class="live-caption" id="experiment-status">Pronto para iniciar</span></div>
+                <p class="validation-explainer">Ambos os modos recebem a mesma sequência de seis peças, na mesma velocidade. No modo manual, identifique a peça e selecione seu destino; no automatizado, os sensores e o controlador fazem a classificação.</p>
+                <div class="experiment-actions"><button id="experiment-manual-start" class="validation-primary">Iniciar teste manual</button><button id="experiment-auto-start" class="validation-secondary">Iniciar teste automatizado</button><button id="experiment-cancel" class="validation-secondary" disabled>Encerrar teste</button></div>
+                <div class="experiment-progress"><span id="experiment-progress-text">0 de 6 peças concluídas</span><div><i id="experiment-progress-bar"></i></div><span id="experiment-elapsed">00:00</span></div>
+                <div id="manual-review" class="manual-review hidden" aria-live="polite"><div><span class="review-kicker">SUA CLASSIFICAÇÃO</span><strong id="manual-piece-label">Peça na estação de leitura</strong><small>Observe a peça na esteira e escolha o recipiente de destino.</small></div><label for="manual-destination">Destino selecionado</label><select id="manual-destination"><option value="ferrous">Metais ferrosos</option><option value="nonferrous">Metais não ferrosos</option><option value="plastic">Materiais não metálicos</option></select><button id="manual-submit">Confirmar destino</button></div>
+                <div class="experiment-results" id="experiment-results"><div class="experiment-empty">Conclua um teste manual e um automatizado para comparar as condições equivalentes.</div></div>
+                <div class="experiment-history"><div class="mini-heading"><strong>HISTÓRICO DOS EXPERIMENTOS</strong><span id="experiment-history-count">0 testes</span></div><div id="experiment-history-list" class="compact-history"><span class="empty-events">Nenhum teste concluído neste navegador.</span></div></div>
+              </section>
+
+              <section class="validation-block questionnaire-block">
+                <div class="validation-block-heading"><div><span>02 · PESQUISA COM PARTICIPANTES</span><h3>Questionário de validação</h3></div><span class="live-caption" id="response-count">0 respostas</span></div>
+                <p class="validation-explainer">Não solicitamos nome ou contato. Identifique apenas o perfil da resposta; os resultados ficam salvos localmente neste navegador.</p>
+                <form id="validation-form" class="validation-form">
+                  <label class="respondent-type" for="respondent-profile"><span>Você representa:</span><select id="respondent-profile" name="profile" required><option value="">Selecione uma opção</option><option value="real">Um potencial cliente real</option><option value="simulated">Uma simulação do público-alvo</option></select></label>
+                  <div class="question-grid">
+                    <label class="question-row"><span><b>1</b> Você considera a separação manual de materiais um problema relevante na indústria?</span><select name="q1" required><option value="">Selecione</option><option value="1">1 · Discordo totalmente</option><option value="2">2 · Discordo</option><option value="3">3 · Nem concordo, nem discordo</option><option value="4">4 · Concordo</option><option value="5">5 · Concordo totalmente</option></select></label>
+                    <label class="question-row"><span><b>2</b> A solução apresentada seria útil em um ambiente industrial?</span><select name="q2" required><option value="">Selecione</option><option value="1">1 · Discordo totalmente</option><option value="2">2 · Discordo</option><option value="3">3 · Nem concordo, nem discordo</option><option value="4">4 · Concordo</option><option value="5">5 · Concordo totalmente</option></select></label>
+                    <label class="question-row"><span><b>3</b> Você acredita que a automação poderia reduzir erros de separação?</span><select name="q3" required><option value="">Selecione</option><option value="1">1 · Discordo totalmente</option><option value="2">2 · Discordo</option><option value="3">3 · Nem concordo, nem discordo</option><option value="4">4 · Concordo</option><option value="5">5 · Concordo totalmente</option></select></label>
+                    <label class="question-row"><span><b>4</b> Você considera o sistema fácil de utilizar?</span><select name="q4" required><option value="">Selecione</option><option value="1">1 · Discordo totalmente</option><option value="2">2 · Discordo</option><option value="3">3 · Nem concordo, nem discordo</option><option value="4">4 · Concordo</option><option value="5">5 · Concordo totalmente</option></select></label>
+                    <label class="question-row"><span><b>5</b> Pequenas e médias empresas poderiam se beneficiar desta solução?</span><select name="q5" required><option value="">Selecione</option><option value="1">1 · Discordo totalmente</option><option value="2">2 · Discordo</option><option value="3">3 · Nem concordo, nem discordo</option><option value="4">4 · Concordo</option><option value="5">5 · Concordo totalmente</option></select></label>
+                    <label class="question-row"><span><b>6</b> Você consideraria adquirir uma esteira automatizada por R$ 6.600,00?</span><select name="q6" required><option value="">Selecione</option><option value="yes">Sim, consideraria</option><option value="maybe">Talvez, preciso avaliar</option><option value="no">Não consideraria</option></select></label>
+                  </div>
+                  <label class="suggestion-field" for="suggestion">7 · Qual melhoria você sugeriria para a SortTech?<textarea id="suggestion" name="suggestion" rows="3" maxlength="600" placeholder="Compartilhe uma sugestão (opcional)"></textarea></label>
+                  <div class="form-submit-row"><span>Escala de 1 a 5: de discordo totalmente a concordo totalmente.</span><button type="submit" class="validation-primary">Registrar resposta anônima</button></div>
+                  <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+                </form>
+              </section>
+
+              <section class="validation-block bmc-block">
+                <div class="validation-block-heading"><div><span>03 · BUSINESS MODEL CANVAS</span><h3>Indicadores de validação</h3></div><label class="validation-filter">Perfil<select id="validation-profile-filter"><option value="all">Todos os participantes</option><option value="real">Potenciais clientes reais</option><option value="simulated">Público-alvo simulado</option></select></label></div>
+                <div class="bmc-cards">
+                  <article class="bmc-card"><div><span>PROPOSTA DE VALOR</span><b id="bmc-value-pct">—</b></div><p>Consideram a solução útil · meta ≥ 80%</p><div class="bmc-progress"><i id="bmc-value-bar"></i><span></span></div><small id="bmc-value-count">Aguardando respostas</small><em id="bmc-value-state">Sem dados</em></article>
+                  <article class="bmc-card"><div><span>SEGMENTO DE CLIENTES</span><b id="bmc-segment-pct">—</b></div><p>Reconhecem o problema industrial · meta ≥ 70%</p><div class="bmc-progress"><i id="bmc-segment-bar"></i><span></span></div><small id="bmc-segment-count">Aguardando respostas</small><em id="bmc-segment-state">Sem dados</em></article>
+                  <article class="bmc-card"><div><span>FONTES DE RECEITA</span><b id="bmc-revenue-pct">—</b></div><p>Consideram a compra a R$ 6.600 · meta ≥ 60%</p><div class="bmc-progress"><i id="bmc-revenue-bar"></i><span></span></div><small id="bmc-revenue-count">Aguardando respostas</small><em id="bmc-revenue-state">Sem dados</em></article>
+                </div>
+                <p class="validation-explainer target-note">As metas são critérios propostos para validação, não resultados prévios. Escalas contam notas 4–5 como positivas; “Sim” e “Talvez” contam como consideração de compra. Cada percentual usa respostas recebidas no perfil selecionado.</p>
+              </section>
+
+              <section class="validation-block evidence-block">
+                <div class="validation-block-heading"><div><span>04 · EVIDÊNCIAS E RELATÓRIOS</span><h3>Dados desta estação</h3></div><span class="live-caption">Armazenamento local · sem servidor</span></div>
+                <div class="evidence-actions"><button id="export-experiments" class="validation-secondary">Exportar experimentos CSV</button><button id="export-responses" class="validation-secondary">Exportar respostas CSV</button><button id="print-validation" class="validation-secondary">Imprimir relatório / PDF</button><button id="capture-scene" class="validation-secondary">Salvar captura 3D</button><button id="reset-validation" class="validation-danger">Apagar dados locais</button></div>
+                <div id="response-history" class="response-history"><span class="empty-events">Nenhuma resposta registrada.</span></div>
+              </section>
+              <div class="validation-list" id="validation-list"></div>
+            </section>
+            </section>
+
+            <section class="insight-pane" data-insight-panel="about">
+              <div class="pane-heading"><div><span>SORTTECH · SENAI</span><h2>Sobre o projeto</h2></div><span class="live-caption">MVP de inovação industrial</span></div>
+              <div class="about-content"><p>SortTech é um gêmeo digital conceitual para explorar a separação automatizada de materiais em uma linha metalmecânica.</p><div class="about-tags"><span>HTML5</span><span>JavaScript</span><span>Three.js</span><span>Vite</span><span>Sem backend</span></div><p>O classificador combina respostas simuladas de sensores indutivo, capacitivo e óptico. Os cenários de falha permitem demonstrar recuperação operacional e observar o efeito nos indicadores da sessão.</p></div>
+            </section>
+          </section>
         </section>
+
+        <aside class="right-panel" aria-label="Controles e estado da máquina">
+          <section class="panel-block control-block">
+            <div class="panel-heading"><div><span>LINHA ST-01</span><h2>Controle operacional</h2></div><span class="panel-live"><i></i> LOCAL</span></div>
+            <div class="control-buttons"><button id="sim-start" class="control-primary">▶ Iniciar</button><button id="sim-pause" class="control-neutral">Ⅱ Pausar</button><button id="sim-reset" class="control-neutral reset-control" title="Reiniciar sessão" aria-label="Reiniciar sessão">↻</button></div>
+            <div class="mode-row"><span>Modo de alimentação</span><div class="segmented"><button id="mode-auto" class="selected">Automático</button><button id="mode-manual">Manual</button></div></div>
+            <label class="range-control"><span>Velocidade da esteira <b id="speed-control-value">0,8 m/s</b></span><input id="speed-control" type="range" min="0.4" max="1.2" value="0.8" step="0.1"></label>
+            <label class="range-control"><span>Frequência de entrada <b id="feed-rate-value">12 peças/min</b></span><input id="feed-rate" type="range" min="4" max="24" value="12" step="1"></label>
+            <div class="manual-row"><label for="material-select">Peça para inserção manual</label><select id="material-select"><option value="ferrous">Metal ferroso</option><option value="nonferrous">Metal não ferroso</option><option value="plastic">Material não metálico</option></select><button id="insert-piece">＋ Inserir</button></div>
+            <label class="scenario-control" for="scenario-select">Cenário operacional<select id="scenario-select"><option value="normal">Operação normal</option><option value="misclassification">Classificação incorreta</option><option value="obstruction">Obstrução na esteira</option><option value="sensor-failure">Falha de sensor</option><option value="bin-full">Contentor cheio</option></select></label>
+            <div class="fault-card hidden" id="fault-card"><div><span class="fault-icon">!</span><div><strong id="fault-title">Alerta da linha</strong><small id="fault-message">A simulação requer atenção.</small></div></div><button id="resolve-fault">Resolver falha</button></div>
+            <button id="emergency-stop" class="emergency-button"><span>■</span> PARADA DE EMERGÊNCIA</button>
+          </section>
+
+          <section class="panel-block sensor-block">
+            <div class="panel-heading compact-heading"><div><span>ESTADO DO EQUIPAMENTO</span><h2>Sensores e segurança</h2></div><span class="sensor-total" id="sensor-count-value">4 / 4 ativos</span></div>
+            <div class="sensor-list">
+              <div><span class="sensor-indicator optical" id="optical-indicator-right"></span><span>Óptico · 2 pontos</span><b id="optical-status-right">Pronto</b></div>
+              <div><span class="sensor-indicator inductive" id="inductive-indicator-right"></span><span>Indutivo · metal</span><b id="inductive-status-right">Pronto</b></div>
+              <div><span class="sensor-indicator capacitive" id="capacitive-indicator-right"></span><span>Capacitivo · dielétrico</span><b id="capacitive-status-right">Pronto</b></div>
+            </div>
+            <div class="safety-card"><span class="shield">⬡</span><div><strong id="safety-title">Intertravamentos ativos</strong><small id="safety-detail">Sistema pronto para operação</small></div><span class="check" id="safety-check">✓</span></div>
+          </section>
+
+          <section class="panel-block material-block">
+            <div class="panel-heading compact-heading"><div><span>SAÍDAS DA LINHA</span><h2>Peças por categoria</h2></div><span class="material-total" id="right-total">0</span></div>
+            <div class="material-list">
+              <div class="material-row"><div class="material-symbol metal">▰</div><div class="material-info"><div><strong>Metais ferrosos</strong><span id="ferrous-pct">0%</span></div><div class="bar"><i class="ferrous-bar"></i></div><small><span id="ferrous-count">0</span> peças</small></div></div>
+              <div class="material-row"><div class="material-symbol nonmetal">⬡</div><div class="material-info"><div><strong>Não ferrosos</strong><span id="nonferrous-pct">0%</span></div><div class="bar"><i class="nonferrous-bar"></i></div><small><span id="nonferrous-count">0</span> peças</small></div></div>
+              <div class="material-row"><div class="material-symbol mixed">◈</div><div class="material-info"><div><strong>Não metálicos</strong><span id="nonmetal-pct">0%</span></div><div class="bar"><i class="nonmetal-bar"></i></div><small><span id="nonmetal-count">0</span> peças</small></div></div>
+            </div>
+            <div class="bin-capacity"><span>OCUPAÇÃO DOS CONTENTORES</span><strong id="bin-capacity-status">FERROSO 0/6 · NÃO FERROSO 0/6 · NÃO METÁLICO 0/6</strong></div>
+          </section>
+        </aside>
+
+        <section class="bottom-area">
+          <div class="bottom-indicators">
+            <div class="bottom-title"><span>ESTADO DA SESSÃO</span><small>Indicadores derivados de eventos reais</small></div>
+            <div class="bottom-indicator"><i class="indicator-light" id="bottom-equipment-light"></i><div><small>EQUIPAMENTO</small><strong id="bottom-equipment">Produzindo</strong></div></div>
+            <div class="bottom-indicator"><i class="indicator-glyph">◷</i><div><small>TEMPO DE OPERAÇÃO</small><strong id="bottom-runtime">00:00</strong></div></div>
+            <div class="bottom-indicator"><i class="indicator-glyph">⇢</i><div><small>VELOCIDADE REAL</small><strong id="bottom-speed">0,8 m/s</strong></div></div>
+            <div class="bottom-indicator"><i class="indicator-glyph">▤</i><div><small>RITMO DA SESSÃO</small><strong id="bottom-rate">0,0 peças/min</strong></div></div>
+          </div>
+          <div class="event-log">
+            <div class="event-log-heading"><div><span>REGISTRO OPERACIONAL</span><small>Eventos desta sessão</small></div><button id="clear-event-view" title="Mostrar eventos recentes">Recentes <b>⌄</b></button></div>
+            <div class="event-list" id="event-list"><div class="empty-events">Aguardando eventos da simulação</div></div>
+          </div>
+        </section>
+        <section id="presentation-overlay" class="presentation-overlay hidden" aria-live="polite"><div class="presentation-card"><div class="presentation-heading"><div><span>APRESENTAÇÃO SORTTECH</span><b id="presentation-timer">02:00</b></div><button id="presentation-exit" aria-label="Encerrar apresentação">×</button></div><small id="presentation-step-count">ETAPA 1 DE 6</small><h2 id="presentation-title">O desafio industrial</h2><p id="presentation-copy"></p><div class="presentation-progress"><i id="presentation-progress-bar"></i></div><div class="presentation-actions"><button id="presentation-prev" class="validation-secondary">Voltar</button><button id="presentation-action" class="validation-secondary hidden">Iniciar demonstração</button><button id="presentation-next" class="validation-primary">Próxima etapa</button></div></div></section>
       </main>
+      <div id="chart-hover" class="chart-hover" role="status"></div>
+      <section id="validation-print-report" class="validation-print-report" aria-hidden="true"></section>
     </div>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </body>
 </html>
+
